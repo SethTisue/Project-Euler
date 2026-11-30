@@ -9,4 +9,6 @@ class Problem206 extends Problem(206, "1389019170"):
     val range = math.sqrt(10203040506070809d).toInt to
       math.sqrt(19293949596979899d).toInt
     val regex = java.util.regex.Pattern.compile("1.2.3.4.5.6.7.8.9")
-    10 * range.find(n => regex.matcher((n.toLong * n).toString).matches).get
+    def matches(n: Int): Boolean =
+      regex.matcher((n.toLong * n).toString).matches
+    10 * range.find(matches).get

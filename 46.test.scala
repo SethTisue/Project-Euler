@@ -15,5 +15,5 @@ class Problem46 extends Problem(46, "5777"):
         val diff = n - p; diff % 2 == 0 && isSquare(diff / 2)
   def solve =
     LazyList.from(3, 2)
-      .find(n => !isSievedPrime(n) && !hasSolution(n))
+      .find: n => !isSievedPrime(n) && !hasSolution(n)
       .get

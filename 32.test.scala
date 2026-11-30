@@ -7,7 +7,7 @@ package net.tisue.euler
 
 class Problem32 extends Problem(32, "45228"):
   def makeNum(digits: Seq[Int]) =
-    digits.reduceLeft((a, b) => 10 * a + b)
+    digits.reduceLeft: (a, b) => 10 * a + b
   val products =
     for
       digits <- (1 to 9).permutations

@@ -11,13 +11,12 @@ class Problem11 extends Problem(11, "70600674"):
     val products =
       for
         i <- 0 until a.size
-        j <- 0 until a.size // try all starting points
+        j <- 0 until a.size
         case (xdir, ydir) <- directions
         coords =
           (0 to 3).map(distance =>
-            (i + distance * xdir, j + distance * ydir)) // compute coords of four numbers
-        if coords.forall: (i, j) => // are all coords in bounds?
-          inBounds(i) && inBounds(j)
-        product = coords.map(a(_)(_)).product // compute product
+            (i + distance * xdir, j + distance * ydir))
+        if coords.forall: (i, j) => inBounds(i) && inBounds(j)
+        product = coords.map(a(_)(_)).product
       yield product
     products.max

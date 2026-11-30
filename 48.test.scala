@@ -5,4 +5,6 @@ package net.tisue.euler
 class Problem48 extends Problem(48, "9110846700"):
   def pow(n: BigInt, p: Int) = List.fill(p)(n).product
   def solve =
-    (1 to 1000).map(n => pow(n, n)).sum % 10000000000L
+    (1 to 1000)
+      .map: n => pow(n, n)
+      .sum % 10000000000L

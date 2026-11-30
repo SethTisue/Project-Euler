@@ -13,8 +13,7 @@ class Problem59 extends Problem(59, "107359"):
     (s.split(' ').size / s.size.toDouble) > 0.15
   def decrypt(s: String, key: Seq[Char]) =
     s.to(LazyList).zip(key.to(LazyList).cycle)
-      .map: (c1, c2) =>
-        c1 ^ c2
+      .map: (c1, c2) => c1 ^ c2
       .map:
         _.toChar
       .mkString
@@ -24,7 +23,7 @@ class Problem59 extends Problem(59, "107359"):
     for c1 <- 'a' to 'z'; c2 <- 'a' to 'z'; c3 <- 'a' to 'z'
     yield List(c1, c2, c3)
   val key =
-    allKeys.filter(key => isEnglish(decrypt(cipherText, key)))
+    allKeys.filter: key => isEnglish(decrypt(cipherText, key))
       .ensuring(_.size == 1)
       .head
   def solve =

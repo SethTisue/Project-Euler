@@ -24,5 +24,5 @@ class Problem72 extends Problem(72, "303963552391"):
       f :: factors(n / f)
   def totient(n: Int) =
     factors(n).distinct
-      .foldLeft(n.toLong)((t, f) => t * (f - 1) / f)
+      .foldLeft(n.toLong): (t, f) => t * (f - 1) / f
   def solve = (2 to 1000000).map(totient).sum

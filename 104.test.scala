@@ -20,8 +20,6 @@ class Problem104 extends Problem(104, "329468"):
   def solve =
     fibLastNines.zipWithIndex
       .collect:
-        case (f, k) if isPandigital(f.digits) =>
-          k
-      .find: k =>
-        isPandigital(fibFirstNine(k))
+        case (f, k) if isPandigital(f.digits) => k
+      .find: k => isPandigital(fibFirstNine(k))
       .get

@@ -25,7 +25,7 @@ class Problem75 extends Problem(75, "214954"):
         .filter(_.sum <= limit)
         // add the non-primitive triples back in
         .flatMap(t =>
-          LazyList.from(1).map(j => t.map(_ * j))
+          LazyList.from(1).map: j => t.map(_ * j)
             .takeWhile(_.sum <= limit))
     def lengths(limit: Int) =
       solutions(limit).toList.distinct.map(_.sum)

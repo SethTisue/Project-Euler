@@ -10,9 +10,9 @@ package net.tisue.euler
 // words, how many are triangle words?
 
 class Problem42 extends Problem(42, "162"):
-  val triangles = LazyList.from(1).map(n => n * (n + 1) / 2)
+  val triangles = LazyList.from(1).map: n => n * (n + 1) / 2
   def isTriangle(n: Int) = n == triangles.dropWhile(_ < n).head
   val words = io.Source.fromResource("42.txt").filter(_ != '"').mkString.split(",").toList
   def score(word: String) = word.map(_ - 'A' + 1).sum
   def solve =
-    words.count(word => isTriangle(score(word)))
+    words.count: word => isTriangle(score(word))

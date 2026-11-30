@@ -11,4 +11,4 @@ class Problem179 extends Problem(179, "986262"):
       a <- 2 to max
       b <- a to max by a
     do counts(b) += 1
-    (2 to max - 1).count(n => counts(n) == counts(n + 1))
+    (2 to max - 1).count: n => counts(n) == counts(n + 1)

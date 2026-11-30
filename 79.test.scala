@@ -28,8 +28,9 @@ class Problem79 extends Problem(79, "73162890"):
     b.isEmpty || !a.isEmpty && (if a.head == b.head then contains(a.tail, b.tail)
                                 else contains(a.tail, b))
   def nextAnswer(s: String): Option[String] =
-    (0 until s.size).map(j => (s.take(j) ++ s.drop(j + 1)).mkString)
-      .find(s => keylog.forall(contains(s, _)))
+    (0 until s.size)
+      .map: j => (s.take(j) ++ s.drop(j + 1)).mkString
+      .find: s => keylog.forall(contains(s, _))
   def iterate(guess: String): String =
     nextAnswer(guess).map(iterate).getOrElse(guess)
   def solve = iterate(keylog.mkString)

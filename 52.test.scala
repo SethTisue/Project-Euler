@@ -6,6 +6,8 @@ package net.tisue.euler
 
 class Problem52 extends Problem(52, "142857"):
   def isSolution(x: Int) =
-    (1 to 6).map(f => (f * x).digits.sorted).distinct.size == 1
+    (1 to 6)
+    .map: f => (f * x).digits.sorted
+    .distinct.size == 1
   def solve =
     LazyList.from(1).find(isSolution).get

@@ -9,7 +9,7 @@ class Problem90 extends Problem(90, "1217"):
           d1 <- die1
           d2 <- die2
         yield s"$d1$d2"
-      val allRolls = rolls.flatMap(x => List(x, x.replaceAll("6", "9"), x.replaceAll("9", "6")))
+      val allRolls = rolls.flatMap: x => List(x, x.replaceAll("6", "9"), x.replaceAll("9", "6"))
       squares.forall(s =>
         allRolls.contains(s) ||
           allRolls.contains(s.reverse.mkString))

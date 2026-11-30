@@ -79,7 +79,7 @@ class Problem93 extends Problem(93, "1258"):
 
   def targets(ns: List[Int]): Set[Int] =
     expressions(ns.map(Digit(_)), 0)
-      .flatMap(e => eval(e, Nil))
+      .flatMap: e => eval(e, Nil)
       .filter(_.denom == 1)
       .map(_.numer.toInt)
       .filter(_ > 0)
@@ -91,5 +91,5 @@ class Problem93 extends Problem(93, "1258"):
   def solve =
     (1 to 9).toList
       .combinations(4).toList
-      .maxBy(ns => smallestMissing(targets(ns)))
+      .maxBy: ns => smallestMissing(targets(ns))
       .mkString

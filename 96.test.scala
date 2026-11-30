@@ -35,7 +35,7 @@ class Problem96 extends Problem(96, "24702"):
       yield (0 to 80).toList.filter(_ % 9 == i)
     val boxes =
       for i <- (0 to 2).toList; j <- 0 to 2
-      yield (0 to 80).toList.filter(n => n / 27 == i && n % 9 / 3 == j)
+      yield (0 to 80).toList.filter: n => n / 27 == i && n % 9 / 3 == j
     rows ::: columns ::: boxes
 
   // from initial guess x0, iterate until we find x such that fn(x) = x
@@ -78,7 +78,7 @@ class Problem96 extends Problem(96, "24702"):
     fixedPoint(fixedPoint(puzzle)(solve1))(solve2)
 
   def isValid(puzzle: Puzzle) =
-    groups.forall(g => g.flatMap(puzzle(_)).toSet.size == 9)
+    groups.forall: g => g.flatMap(puzzle(_)).toSet.size == 9
 
   def solve3(puzzle: Puzzle): Option[Puzzle] =
     if !isValid(puzzle) then
@@ -103,6 +103,7 @@ class Problem96 extends Problem(96, "24702"):
           else List(d)))
 
   def solve =
-    puzzles.flatMap(p => solve3(solve1and2(p)))
+    puzzles
+      .flatMap: p => solve3(solve1and2(p))
       .map(_.take(3).map(_.head).mkString.toInt)
       .sum

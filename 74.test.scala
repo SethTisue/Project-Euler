@@ -26,7 +26,7 @@ class Problem74 extends Problem(74, "402"):
   def fact(n: Int): Int = (2 to n).product
   def next(n: Int): Int = n.digits.map(fact).sum
   val chain: Int => LazyList[Int] =
-    memoize(n => n #:: chain(next(n)))
+    memoize: n => n #:: chain(next(n))
   def isSolution(n: Int) = chain(n).take(60).distinct.size == 60
   def solve =
     val candidates =

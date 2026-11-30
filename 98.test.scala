@@ -9,7 +9,7 @@ class Problem98 extends Problem(98, "18769"):
       .map(_.drop(1).dropRight(1).mkString)
   val anagrams: Iterable[List[String]] =
     words.groupBy(_.toSeq.sorted.mkString).values.map(_.toList).filter(_.size > 1)
-  val squares = LazyList.from(1).map(n => n * n)
+  val squares = LazyList.from(1).map: n => n * n
   def squaresOfLength(n: Int) =
     squares
       .dropWhile(_.toString.size < n)

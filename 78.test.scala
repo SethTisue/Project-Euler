@@ -18,7 +18,8 @@ class Problem78 extends Problem(78, "55374"):
   val memo = collection.mutable.ArrayBuffer[Int](1)
   def p(n: Int) =
     memo +=
-      LazyList.from(1).flatMap(k => List(n - (k * k * 3 - k) / 2, n - (k * k * 3 + k) / 2))
+      LazyList.from(1)
+        .flatMap: k => List(n - (k * k * 3 - k) / 2, n - (k * k * 3 + k) / 2)
         .takeWhile(_ >= 0)
         .zip(LazyList(1, 1, -1, -1).cycle)
         .map: (j, sign) =>

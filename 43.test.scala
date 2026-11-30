@@ -25,5 +25,5 @@ class Problem43 extends Problem(43, "16695334890"):
     def recurse(x: String): List[String] =
       if x.size == 10 then List(x)
       else if !hasProperty(x) then Nil
-      else missingDigits(x).flatMap(d => recurse(d.toString + x))
+      else missingDigits(x).flatMap: d => recurse(d.toString + x)
     recurse("").filter(_(0) != '0').map(BigInt(_)).sum

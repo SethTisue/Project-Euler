@@ -16,7 +16,7 @@ class Problem27 extends Problem(27, "-59231"):
       def polynomial(n: Int) = n * (a + n) + b
       LazyList.from(0)
         .map(polynomial)
-        .takeWhile(p => p > 0 && isSievedPrime(p))
+        .takeWhile: p => p > 0 && isSievedPrime(p)
         .size
     def search(limit: Int) =
       val range = -limit to limit

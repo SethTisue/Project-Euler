@@ -8,7 +8,7 @@ import Primes.*
 class Problem35 extends Problem(35, "55"):
   def solve =
     def rotations[A](xs: Seq[A]): Seq[Seq[A]] =
-      (0 until xs.size).map(n => xs.drop(n) ++ xs.take(n))
+      (0 until xs.size).map: n => xs.drop(n) ++ xs.take(n)
     val primes = primesBelow(1000000).toSet
     def isCircular(n: Int) =
       rotations(n.toString).map(_.mkString.toInt).forall(primes(_))

@@ -25,8 +25,8 @@ class Problem118 extends Problem(118, "44680"):
     n.permutations.map(_.mkString.toInt).count(fastPrimeTest)
   def countSolutions(ns: List[List[Int]]): Int =
     // this quick check on the sum of digits prunes the search space a lot
-    if ns.exists(x => x.size > 1 && x.sum % 3 == 0) then
-      0
+    if ns.exists(x => x.size > 1 && x.sum % 3 == 0)
+    then 0
     else
       // this is a fold with an early exit. not sure what the clearest
       // way to write it is. see the git history for an alternate version

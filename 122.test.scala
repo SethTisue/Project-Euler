@@ -27,7 +27,7 @@ import collection.immutable.BitSet
 class Problem122Imperative extends Problem(122, "1582"):
   def children(s: BitSet): List[BitSet] =
     s.toList
-      .map(k => s + (k + s.last))
+      .map: k => s + (k + s.last)
       .takeWhile(_.last <= 200)
   def solve =
     var cur = List(BitSet(1))
@@ -36,7 +36,7 @@ class Problem122Imperative extends Problem(122, "1582"):
       !m.contains(s.last)
     while cur.nonEmpty do
       cur = cur.flatMap(children).filter(isMinimal)
-      m ++= cur.map(bs => bs.last -> bs.size)
+      m ++= cur.map: bs => bs.last -> bs.size
     m.values.map(_ - 1).sum
 
 // since we have two state variables it's tricky to restate this without using "var" or "mutable".
@@ -46,7 +46,7 @@ class Problem122Imperative extends Problem(122, "1582"):
 class Problem122Functional extends Problem(122, "1582"):
   def children(s: BitSet): List[BitSet] =
     s.toList
-      .map(k => s + (k + s.last))
+      .map: k => s + (k + s.last)
       .takeWhile(_.last <= 200)
   def iterate(cur: List[BitSet], m: Map[Int, Int]) =
     def isMinimal(s: BitSet) = !m.contains(s.last)

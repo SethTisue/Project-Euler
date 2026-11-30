@@ -33,5 +33,5 @@ class Problem95 extends Problem(95, "14316"):
     recurse(ns, Nil)
   def solve =
     val longest =
-      (2 to 1000000).maxBy(n => cycle(chain(n).takeWhile(_ <= 1000000)).size)
+      (2 to 1000000).maxBy: n => cycle(chain(n).takeWhile(_ <= 1000000)).size
     cycle(chain(longest)).min

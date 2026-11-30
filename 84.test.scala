@@ -83,10 +83,10 @@ class Problem84 extends Problem(84, solution = "101524"):
 
   def matrixMul(m1: List[List[Double]], m2: List[List[Double]]) =
     val indices = m1.indices.toList
-    indices.map(i =>
-      indices.map(j =>
-        indices.map(r => m1(i)(r) * m2(r)(j))
-          .sum))
+    indices.map: i =>
+      indices.map: j =>
+        indices.map: r => m1(i)(r) * m2(r)(j)
+          .sum
 
   // as k approaches infinity, all rows of P^k approach the stationary probability vector.
   // trial and error says k=150 gives accuracy to at least 3 decimal places

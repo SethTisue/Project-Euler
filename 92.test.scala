@@ -19,4 +19,4 @@ class Problem92 extends Problem(92, "8581146"):
   def solve =
     val memory = IndexedSeq.tabulate(1000)(n =>
       n > 0 && chain(n).find(stuck).get == 89)
-    (1 until 10000000).count(n => memory(next(n)))
+    (1 until 10000000).count: n => memory(next(n))
